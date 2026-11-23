@@ -1,0 +1,83 @@
+# Whistle-Shaped Underwater Acoustic Text Messaging — Offline Simulator (Demo)
+
+
+A Windows demo program that sends short text messages over **dolphin-whistle-shaped acoustic signals**
+through simulated underwater channels and compares four biomimetic modulation schemes.
+
+Developer: **In-seong Hwang**
+
+![Demo: B3 over a strong-multipath channel at 0 dB input SNR](media/demo_b3_multipath.gif)
+
+*Demo (Korean UI): B3 sends a Korean sentence over a strong-multipath channel at 0 dB input SNR. The status line reads "원문 일치" (sentence recovered) and "유효 44.8 bps" (goodput: recovered text bits ÷ total airtime for this sentence, including headers and padding). The 55.2 bps in the table below is the net rate of one 128-bit packet.*
+
+## What it does
+- Type a sentence (Korean or English). Pick a channel, an input SNR, and a scheme. Press send.
+- You see the channel impulse response, the spectrograms of the transmitted and received signals, and whether the sentence was recovered.
+- Everything is an **offline simulation**. Nothing is transmitted into the sea.
+
+## Four schemes (implemented from published principles)
+| | Scheme | Where the bits go | Net rate |
+|---|---|---|---|
+| B1 | Contour-shape coding | which of 16 synthetic contours is sent (4 bits/whistle) | 11.2 bps |
+| B2 | Time-delay coding | the start position of a whistle inside a slot | 6.3 bps |
+| B3 | Whistle-carrier DPSK | phase differences along a whistle-shaped carrier (rate-1/2 convolutional code, dual-branch receiver) | 55.2 bps |
+| B4 | Whistle-band OFDM | differential phase across subcarriers that follow the contour | 170.7 bps |
+
+All whistle contours in the public build are **synthetic** (parametric power-law sweeps). No recordings are included.
+
+## Key result (white noise, 12 simulated channels, input SNR −30 … 18 dB)
+![BER vs input SNR](results/ber_vs_snr.png)
+
+| | Channels where PER ≤ 0.1 was reached (of 12) | Input SNR at reach, single-path channel (dB) |
+|---|---|---|
+| B1 | 11 | −12 |
+| B2 | 6 | +3 |
+| B3 | 11 | −15 |
+| B4 | 4 | −3 |
+
+"Reached" = the 95 % Clopper–Pearson upper bound of PER is ≤ 0.1 at that grid point (3 dB grid).
+
+- On the input-SNR axis, **B1** and **B3** reach the target on 11 of 12 channels. Per bit of energy (Eb/N0), B3 is the most efficient.
+- **B1** is slow (11.2 bps). Its robustness advantage holds on the input-SNR axis only.
+- **B4** is fast, but it hits an error floor on most multipath or Doppler channels.
+- No scheme handles the combined strong-multipath + time-varying stress channel. That is the next topic.
+
+Full tables: [results/reach.md](results/reach.md) · all 816 conditions: [results/all_conditions.csv](results/all_conditions.csv) · report: [WhistleSimulator-Results.pdf](WhistleSimulator-Results.pdf) · methods: [docs/METHODS.md](docs/METHODS.md)
+
+Input SNR is the in-band (8–24 kHz) signal-to-noise power ratio after the channel. On this axis, slow schemes get more energy per bit, so read the rate column together with robustness.
+
+## Whistle similarity (offline statistics — criteria not final)
+> The similarity criteria below are **provisional**. The reference set, metrics and aggregation may change.
+
+| | Contour corr. ↑ | Contour DTW (kHz) ↓ | Spectrogram corr. ↑ | Classifier AUC (0.5 = indistinguishable) |
+|---|---|---|---|---|
+| B1 | 0.843 | 0.572 | 0.227 | 0.999 |
+| B2 | 0.997 | 0.113 | 0.267 | 1.000 |
+| B3 | 0.997 | 0.124 | 0.265 | 0.984 |
+| B4 | 0.996 | 0.131 | 0.302 | 1.000 |
+
+How these were computed:
+- **Signals:** transmitted waveforms (no channel), 5 packets, analysed whistle unit by whistle unit (units: B1 165, B2 165, B3 15, B4 10).
+- **Reference:** 65 recorded whistles of four delphinid species (common, bottlenose, false killer whale, Pacific white-sided), curated from public archives (Watkins Marine Mammal Sound Database / DOSITS). Per-file provenance has not been fully verified, and 4 files (96 kHz) are of unconfirmed origin. The reference set is not redistributed. Excluding those 4 files (61 references) leaves the three contour/spectrogram metrics unchanged to three decimals and changes AUC by at most 0.006.
+- **Contour correlation:** Pearson correlation of time-normalised contours (100 points).
+- **Contour DTW:** DTW distance on a 5 ms grid, divided by the path length.
+- **Spectrogram correlation:** 2-D correlation of the 8–24 kHz log spectrograms.
+- **Aggregation:** for each unit, the best-matching reference is kept. The table shows the median over units.
+- **Classifier AUC:** logistic regression on 23 contour features, stratified 5-fold, averaged over 3 seeds.
+
+Reading: B2–B4 contours correlate highly with recorded whistles, but smooth synthetic sweeps saturate this metric, so a higher value does not mean "more whistle-like" in a stronger sense. A simple classifier still separates all four schemes from real whistles (AUC ≈ 1). This is not evidence of covertness.
+
+## Limits
+- This is a simulator, not sea-trial performance. It uses white noise and synthetic or precomputed (BELLHOP) channels.
+- Each scheme runs with its own demo configuration (coding and receiver). This is a link-level comparison, not a pure modulation comparison.
+- Statistical similarity to whistles is an offline metric. It is **not** a claim of covertness.
+
+## Run
+Download `WhistleSimulator-v3.4.exe` from Releases → run → type a sentence → choose channel, SNR, scheme → Send.
+
+The executable is not code-signed, so Windows SmartScreen may warn on first launch ("More info" → "Run anyway").
+Check the SHA-256 listed on the Releases page before running.
+
+## License
+Documents and figures: CC BY-NC 4.0. Demo program: personal, educational and evaluation use only; no redistribution. See [LICENSE.md](LICENSE.md).
+
