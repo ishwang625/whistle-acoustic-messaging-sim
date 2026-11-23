@@ -81,3 +81,6 @@ Check the SHA-256 listed on the Releases page before running.
 ## License
 Documents and figures: CC BY-NC 4.0. Demo program: personal, educational and evaluation use only; no redistribution. See [LICENSE.md](LICENSE.md).
 
+
+## Contact
+Questions or feedback: open a [Discussion](https://github.com/ishwang625/whistle-acoustic-messaging-sim/discussions), or email insung539 [at] gmail [dot] com
