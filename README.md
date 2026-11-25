@@ -6,6 +6,13 @@ through simulated underwater channels and compares four biomimetic modulation sc
 
 Developer: **In-seong Hwang**
 
+**⬇ Download the demo program (Windows):** [WhistleSimulator-v3.5.exe](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/download/v1.1/WhistleSimulator-v3.5.exe) · [Release notes v1.1](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.1) · previous single-whistle-only version: [v1.0 (v3.4)](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.0)
+
+| Part | What | Where |
+|---|---|---|
+| **Single whistle (v1.0)** | Demo program v3.4 and the B1–B4 comparison | this page, [docs/](docs/METHODS.md), [results/](results/reach.md), [Releases v1.0](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.0) |
+| **Composite whistle (v1.1)** | Overlapped whistles for B1–B4; option in demo program v3.5 | [composite/](composite/README.md), [Releases v1.1](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.1) |
+
 ![Demo: B3 over a strong-multipath channel at 0 dB input SNR](media/demo_b3_multipath.gif)
 
 *Demo (Korean UI): B3 sends a Korean sentence over a strong-multipath channel at 0 dB input SNR. The status line reads "원문 일치" (sentence recovered) and "유효 44.8 bps" (goodput: recovered text bits ÷ total airtime for this sentence, including headers and padding). The 55.2 bps in the table below is the net rate of one 128-bit packet.*
@@ -67,13 +74,22 @@ How these were computed:
 
 Reading: B2–B4 contours correlate highly with recorded whistles, but smooth synthetic sweeps saturate this metric, so a higher value does not mean "more whistle-like" in a stronger sense. A simple classifier still separates all four schemes from real whistles (AUC ≈ 1). This is not evidence of covertness.
 
+## Composite whistle (B1–B4, option in the v3.5 program)
+Some whistle units sound alone and some sound in overlapped pairs. Each pair is one falling and one rising whistle that **cross**, with different lengths and bands. The overlap form (where and when they cross) changes from pair to pair, chosen from a shared key and the packet number.
+
+On white noise and the Eb/N0 axis (60 packets per point), the composite reached PER ≤ 0.1 here:
+- B3 on all four channels tested (8–20 dB);
+- B1, B2 and B4 on the single-path channel (22, 36 and 16 dB).
+
+That is within one 2 dB grid step of an earlier symmetric-crossing design on the same packets. Rate relative to the single whistle: B1 ×1.35, B2 ×1.49, B3 ×1.10, B4 ×1.20. B1 composite did not reach on the Doppler, time-varying or strong-ISI channels. The peak-to-average power ratio rises by 3.1–4.8 dB, so at equal peak power every composite costs more. Details and limits: [composite/](composite/README.md).
+
 ## Limits
 - This is a simulator, not sea-trial performance. It uses white noise and synthetic or precomputed (BELLHOP) channels.
 - Each scheme runs with its own demo configuration (coding and receiver). This is a link-level comparison, not a pure modulation comparison.
 - Statistical similarity to whistles is an offline metric. It is **not** a claim of covertness.
 
 ## Run
-Download `WhistleSimulator-v3.4.exe` from Releases → run → type a sentence → choose channel, SNR, scheme → Send.
+Download [`WhistleSimulator-v3.5.exe`](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/download/v1.1/WhistleSimulator-v3.5.exe) (Windows) from [Releases v1.1](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.1) → run → type a sentence → choose channel, SNR, scheme (optionally tick "composite whistle") → Send.
 
 The executable is not code-signed, so Windows SmartScreen may warn on first launch ("More info" → "Run anyway").
 Check the SHA-256 listed on the Releases page before running.
