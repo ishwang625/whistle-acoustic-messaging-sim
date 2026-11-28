@@ -17,6 +17,10 @@ Developer: **In-seong Hwang**
 
 *Demo (Korean UI): B3 sends a Korean sentence over a strong-multipath channel at 0 dB input SNR. The status line reads "원문 일치" (sentence recovered) and "유효 44.8 bps" (goodput: recovered text bits ÷ total airtime for this sentence, including headers and padding). The 55.2 bps in the table below is the net rate of one 128-bit packet.*
 
+![Demo v3.5: B3 with the composite-whistle option over a strong-multipath channel at 6 dB input SNR](media/demo_b3_composite.gif)
+
+*Demo v3.5 (Korean UI), composite-whistle option: B3 mixes lone whistles with crossing descending–ascending whistle pairs over the same strong-multipath channel at 6 dB input SNR. The status line reads "원문 일치 · 복합 · b3_dual" (sentence recovered, composite, dual-branch receiver) and "유효 49.4 bps" (goodput). See [composite/](composite/README.md).*
+
 ## What it does
 - Type a sentence (Korean or English). Pick a channel, an input SNR, and a scheme. Press send.
 - You see the channel impulse response, the spectrograms of the transmitted and received signals, and whether the sentence was recovered.
