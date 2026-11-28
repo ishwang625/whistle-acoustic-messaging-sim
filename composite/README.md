@@ -24,7 +24,7 @@ This is a design choice for variety. It was not fitted to measured whistle stati
 *Spectrogram of the transmitted signal (no channel, no noise), example key and packet number. B1 and B2: first 5 s of a packet. B3 and B4: whole packet; the short falling whistle at 0–0.2 s is the synchronisation preamble. In this B3 example a falling and a rising whistle join near 1.1 s, then a lone rising whistle follows. The vertical stripes in the B4 panel are spectral spread at OFDM symbol boundaries.*
 
 ## Design
-All random choices come from a keyed hash of (shared key, packet number, unit number). The receiver recomputes the same layout from the key and packet number; nothing about the layout is transmitted. In the simulator the receiver is given the packet number; a real link would need a shared counter or another way to agree on it.
+All random choices come from a keyed hash of (shared key, packet number, unit number). The receiver recomputes the same layout from the key and packet number; nothing about the layout is transmitted. In the simulator the receiver is given the packet number; a real link would need a shared counter or another way to agree on it. Exact seed and key rules: [SEEDS.md](SEEDS.md).
 
 | Scheme | Single whistle | Composite option (v3.5) |
 |---|---|---|
