@@ -6,6 +6,8 @@ through simulated underwater channels and compares four biomimetic modulation sc
 
 Developer: **In-seong Hwang**
 
+**📄 Project report (PDF, 6 pages):** [WhistleSimulator-Report.pdf](WhistleSimulator-Report.pdf) — overview, design, results and demo in one document.
+
 **⬇ Download the demo program (Windows):** [WhistleSimulator-v3.5.exe](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/download/v1.1/WhistleSimulator-v3.5.exe) · [Release notes v1.1](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.1) · previous single-whistle-only version: [v1.0 (v3.4)](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.0)
 
 | Part | What | Where |
