@@ -8,12 +8,12 @@ Developer: **In-seong Hwang**
 
 **📄 Project report (PDF, 6 pages):** [WhistleSimulator-Report.pdf](WhistleSimulator-Report.pdf) — overview, design, results and demo in one document.
 
-**⬇ Download the demo program (Windows):** [WhistleSimulator-v3.5.exe](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/download/v1.1/WhistleSimulator-v3.5.exe) · [Release notes v1.1](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.1) · previous single-whistle-only version: [v1.0 (v3.4)](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.0)
+**⬇ Download the demo program (Windows):** [WhistleSimulator-v3.5.1.exe](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/download/v1.1.1/WhistleSimulator-v3.5.1.exe) · [Release notes v1.1.1](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.1.1) · previous single-whistle-only version: [v1.0 (v3.4)](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.0)
 
 | Part | What | Where |
 |---|---|---|
 | **Single whistle (v1.0)** | Demo program v3.4 and the B1–B4 comparison | this page, [docs/](docs/METHODS.md), [results/](results/reach.md), [Releases v1.0](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.0) |
-| **Composite whistle (v1.1)** | Overlapped whistles for B1–B4; option in demo program v3.5 | [composite/](composite/README.md), [Releases v1.1](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.1) |
+| **Composite whistle (v1.1, v1.1.1)** | Overlapped whistles for B1–B4; option in demo program v3.5 (v3.5.1: display fixes) | [composite/](composite/README.md), [Releases v1.1](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.1), [v1.1.1](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.1.1) |
 
 ![Demo: B3 over a strong-multipath channel at 0 dB input SNR](media/demo_b3_multipath.gif)
 
@@ -64,19 +64,19 @@ Input SNR is the in-band (8–24 kHz) signal-to-noise power ratio after the chan
 
 | | Contour corr. ↑ | Contour DTW (kHz) ↓ | Spectrogram corr. ↑ | Classifier AUC (0.5 = indistinguishable) |
 |---|---|---|---|---|
-| B1 | 0.843 | 0.572 | 0.227 | 0.999 |
-| B2 | 0.997 | 0.113 | 0.267 | 1.000 |
-| B3 | 0.997 | 0.124 | 0.265 | 0.984 |
-| B4 | 0.996 | 0.131 | 0.302 | 1.000 |
+| B1 | 0.843 | 0.572 | 0.227 | 0.997 |
+| B2 | 0.997 | 0.113 | 0.267 | 0.995 |
+| B3 | 0.997 | 0.124 | 0.265 | 0.981 |
+| B4 | 0.996 | 0.131 | 0.302 | 0.996 |
 
 How these were computed:
 - **Signals:** transmitted waveforms (no channel), 5 packets, analysed whistle unit by whistle unit (units: B1 165, B2 165, B3 15, B4 10).
-- **Reference:** 65 recorded whistles of four delphinid species (common, bottlenose, false killer whale, Pacific white-sided), curated from public archives (Watkins Marine Mammal Sound Database / DOSITS). Per-file provenance has not been fully verified, and 4 files (96 kHz) are of unconfirmed origin. The reference set is not redistributed. Excluding those 4 files (61 references) leaves the three contour/spectrogram metrics unchanged to three decimals and changes AUC by at most 0.006.
+- **Reference:** 61 recorded whistles of four delphinid species (common, bottlenose, false killer whale, Pacific white-sided), curated from public archives (Watkins Marine Mammal Sound Database / DOSITS). Per-file provenance has not been fully verified. The reference set is not redistributed. Four further files (96 kHz) of unknown origin are excluded; adding them back (65 references) leaves the three contour/spectrogram metrics unchanged to three decimals and changes AUC by at most 0.006.
 - **Contour correlation:** Pearson correlation of time-normalised contours (100 points).
 - **Contour DTW:** DTW distance on a 5 ms grid, divided by the path length.
 - **Spectrogram correlation:** 2-D correlation of the 8–24 kHz log spectrograms.
 - **Aggregation:** for each unit, the best-matching reference is kept. The table shows the median over units.
-- **Classifier AUC:** logistic regression on 23 contour features, stratified 5-fold, averaged over 3 seeds.
+- **Classifier AUC:** logistic regression on 23 contour features, stratified 5-fold, averaged over 3 seeds. It uses 40 whistle units per scheme (taken from as many packets as needed), not the 5-packet unit counts above.
 
 Reading: B2–B4 contours correlate highly with recorded whistles, but smooth synthetic sweeps saturate this metric, so a higher value does not mean "more whistle-like" in a stronger sense. A simple classifier still separates all four schemes from real whistles (AUC ≈ 1). This is not evidence of covertness.
 
@@ -89,13 +89,18 @@ On white noise and the Eb/N0 axis (60 packets per point), the composite reached 
 
 That is within one 2 dB grid step of an earlier symmetric-crossing design on the same packets. Rate relative to the single whistle: B1 ×1.35, B2 ×1.49, B3 ×1.10, B4 ×1.20. B1 composite did not reach on the Doppler, time-varying or strong-ISI channels. The peak-to-average power ratio rises by 3.1–4.8 dB, so at equal peak power every composite costs more. Details and limits: [composite/](composite/README.md).
 
+Mimicking several overlapping dolphin whistles is not new (Kim et al., *Electronics* 12(19):3999, 2023). What this project adds is described under [Prior work](composite/README.md#prior-work).
+
 ## Limits
 - This is a simulator, not sea-trial performance. It uses white noise and synthetic or precomputed (BELLHOP) channels.
+- The East Sea channels (C7) come from a modelled environment with assumed parameters, not measured data. Their BELLHOP arrivals are computed at one frequency and applied across 8–24 kHz. Frequency-dependent absorption (Thorp formula: about 0.8 dB/km at 8 kHz vs 5.7 dB/km at 24 kHz) and the frequency dependence of surface and bottom reflection are not modelled (bottom reflection loss enters only at the single computation frequency). A band-wise (frequency-dependent) BELLHOP channel is future work.
 - Each scheme runs with its own demo configuration (coding and receiver). This is a link-level comparison, not a pure modulation comparison.
 - Statistical similarity to whistles is an offline metric. It is **not** a claim of covertness.
 
 ## Run
-Download [`WhistleSimulator-v3.5.exe`](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/download/v1.1/WhistleSimulator-v3.5.exe) (Windows) from [Releases v1.1](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.1) → run → type a sentence → choose channel, SNR, scheme (optionally tick "composite whistle") → Send.
+Download [`WhistleSimulator-v3.5.1.exe`](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/download/v1.1.1/WhistleSimulator-v3.5.1.exe) (Windows) from [Releases v1.1.1](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.1.1) → run → type a sentence → choose channel, SNR, scheme (optionally tick "composite whistle") → Send.
+
+The program takes the in-band input SNR. Since v3.5.1 it also shows the equivalent Eb/N0 for the chosen scheme (input SNR + 10·log10(16 kHz / bit rate); for B3, +24.6 dB), because the composite reach figures (on this page and in [composite/](composite/README.md)) are on the Eb/N0 axis. The single-whistle comparison table above uses input SNR, the same axis as the program. The shown Eb/N0 uses the scheme's bit rate (45.4 bps for the B3 receiver tr_mid). For the composite option it is approximate, within about ±0.7 dB, because layouts vary per packet. The B3 peak clipper and the adaptive mode are marked as not evaluated for the current design.
 
 The executable is not code-signed, so Windows SmartScreen may warn on first launch ("More info" → "Run anyway").
 Check the SHA-256 listed on the Releases page before running.

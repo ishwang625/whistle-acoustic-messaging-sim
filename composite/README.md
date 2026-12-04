@@ -19,6 +19,14 @@ An earlier draft made every pair the same symmetric X: two whistles of equal len
 
 This is a design choice for variety. It was not fitted to measured whistle statistics.
 
+## Prior work
+Mimicking several overlapping dolphin whistles is not new. Kim et al. (*Electronics* 12(19):3999, 2023, [doi:10.3390/electronics12193999](https://doi.org/10.3390/electronics12193999)) mimic multiple overlapping dolphin whistles and address the interference between them. This page does not claim the idea of overlapping whistles. What differs here:
+- the overlap layout (which units pair, their lengths, bands and crossing form) comes from a keyed hash and changes from packet to packet; the receiver rebuilds it from the key;
+- every pair is one falling and one rising whistle that must cross on the design contours;
+- the same composite option is applied to four schemes (B1–B4) and evaluated under the same rules (white noise, Eb/N0 axis, 60 packets per point).
+
+Only the abstract of that paper was checked. No performance comparison with it was made.
+
 ![Randomized crossing composite, B1–B4](results/g10_composite_spectrogram.png)
 
 *Spectrogram of the transmitted signal (no channel, no noise), example key and packet number. B1 and B2: first 5 s of a packet. B3 and B4: whole packet; the short falling whistle at 0–0.2 s is the synchronisation preamble. In this B3 example a falling and a rising whistle join near 1.1 s, then a lone rising whistle follows. The vertical stripes in the B4 panel are spectral spread at OFDM symbol boundaries.*

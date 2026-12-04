@@ -30,7 +30,7 @@ Developer: In-seong Hwang · Offline simulator · This page describes principles
   - Rate-1/2 convolutional code (K = 7, generators 171/133 octal) with a soft Viterbi decoder.
 - **Receiver (dual-branch, demo default):** decodes the packet twice, with and without a channel equalizer, and keeps the branch whose re-encoded decision correlates best with the received soft values (normalised correlation).
 - **Trade-off:** good energy efficiency and robust on most channels. Strong multipath combined with a time-varying channel is still unsolved.
-- **Published principle:** whistle-contour carrier with differential PSK (An et al., *J. Acoust. Soc. Am.* 159(6):5427, 2026, and references therein).
+- **Published principle:** whistle-contour carrier with differential PSK (An et al., *J. Acoust. Soc. Am.* 159(6):5427–5444, 2026, and references therein).
 
 ## B4 — whistle-band OFDM (170.7 bps)
 - **Idea:** short OFDM symbols (250 Hz subcarrier spacing, 1 ms cyclic prefix, 5 ms per symbol).
@@ -47,7 +47,7 @@ Developer: In-seong Hwang · Offline simulator · This page describes principles
 | C2 / C3 / C4 | weak multipath / strong ISI / wide delay spread (synthetic tap models) |
 | C5 | time-varying taps |
 | C6 / C6r | Doppler, approaching / receding |
-| C7 | East Sea model: four static BELLHOP impulse responses (1 km range; source and receiver at the same depth: 100, 200, 300, 400 m). Arrival amplitudes and phases are computed at a single frequency and applied across the whole band. |
+| C7 | East Sea model: four static BELLHOP impulse responses (1 km range; source and receiver at the same depth: 100, 200, 300, 400 m) of a modelled environment with assumed parameters, not measured data. Arrival amplitudes and phases are computed at a single frequency and applied across the whole band; frequency-dependent absorption and the frequency dependence of surface and bottom reflection are not modelled (bottom loss is computed at the single frequency only). |
 | C3+TV | demo stress channel: strong ISI and time variation together |
 
 Noise is white Gaussian, scaled to the requested input SNR.
