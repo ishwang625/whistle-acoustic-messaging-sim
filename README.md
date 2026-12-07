@@ -53,7 +53,7 @@ All whistle contours in the public build are **synthetic** (parametric power-law
 - On the input-SNR axis, **B1** and **B3** reach the target on 11 of 12 channels. Per bit of energy (Eb/N0), B3 is the most efficient.
 - **B1** is slow (11.2 bps). Its robustness advantage holds on the input-SNR axis only.
 - **B4** is fast, but it hits an error floor on most multipath or Doppler channels.
-- No scheme handles the combined strong-multipath + time-varying stress channel. That is the next topic.
+- Strong multipath combined with a time-varying channel: further development is in progress.
 
 Full tables: [results/reach.md](results/reach.md) · all 816 conditions: [results/all_conditions.csv](results/all_conditions.csv) · report: [WhistleSimulator-Results.pdf](WhistleSimulator-Results.pdf) · methods: [docs/METHODS.md](docs/METHODS.md)
 
