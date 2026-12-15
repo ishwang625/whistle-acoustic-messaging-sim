@@ -3,7 +3,7 @@
 Copyright (c) 2026 In-seong Hwang
 
 ## Documents, figures and result tables
-This covers README files, `docs/`, `results/`, `media/` and the PDF report.
+This covers README files, `docs/`, `results/`, `composite/`, `v2/`, `media/` and the PDF reports.
 
 They are licensed under **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)**:
 https://creativecommons.org/licenses/by-nc/4.0/

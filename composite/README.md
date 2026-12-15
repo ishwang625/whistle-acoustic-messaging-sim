@@ -4,6 +4,10 @@
 
 Developer: In-seong Hwang · Offline simulation · This page describes principles and results, not source code.
 
+![Demo v3.5: B3 with the composite-whistle option over a strong-multipath channel at 6 dB input SNR](../media/demo_b3_composite.gif)
+
+*Demo v3.5 (Korean UI), composite-whistle option: B3 mixes lone whistles with crossing descending–ascending whistle pairs over a strong-multipath channel at 6 dB input SNR. The status line reads "원문 일치 · 복합 · b3_dual" (sentence recovered, composite, dual-branch receiver) and "유효 49.4 bps" (goodput). The option is unchanged in demo program v2.0.*
+
 > Demo program **v3.5** has a "composite whistle" checkbox for all four schemes (B1–B4). It is off by default. With it off, the transmitted signal is bit-identical to v3.4 (hash test) and the single-whistle receive path is unchanged.
 > In a composite packet, some whistles sound alone and some sound in **overlapped pairs**. Each pair has one falling and one rising whistle that **cross** in time–frequency. Pairs are asymmetric, and how they overlap changes from pair to pair.
 > Results are on the **Eb/N0 axis** only (energy per information bit over noise density), not on the input-SNR axis used in the main README.

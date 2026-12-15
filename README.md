@@ -2,33 +2,40 @@
 
 
 A Windows demo program that sends short text messages over **dolphin-whistle-shaped acoustic signals**
-through simulated underwater channels and compares four biomimetic modulation schemes.
+through simulated underwater channels. v1.0–v1.1 compare four schemes built from published principles; **v2.0** adds an integrated design by the developer, built from those schemes, and makes it the default.
 
 Developer: **In-seong Hwang**
 
-**📄 Project report (PDF, 6 pages):** [WhistleSimulator-Report.pdf](WhistleSimulator-Report.pdf) — overview, design, results and demo in one document.
+**⬇ Download the demo program (Windows):** [WhistleSimulator-v2.0.exe](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/download/v2.0/WhistleSimulator-v2.0.exe) · [Release notes v2.0](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v2.0) · earlier versions: [v1.1.1](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.1.1), [v1.0](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.0)
 
-**⬇ Download the demo program (Windows):** [WhistleSimulator-v3.5.1.exe](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/download/v1.1.1/WhistleSimulator-v3.5.1.exe) · [Release notes v1.1.1](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.1.1) · previous single-whistle-only version: [v1.0 (v3.4)](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.0)
+**📄 Project report (PDF, 6 pages):** [WhistleSimulator-Report.pdf](WhistleSimulator-Report.pdf) — v1.0–v1.1.1 (the v2.0 results are on [v2/](v2/README.md)).
+
+Version names: the demo program now carries the same number as the release. Earlier demo builds were numbered separately (v3.4 = release v1.0, v3.5 = v1.1, v3.5.1 = v1.1.1). The random-gap work prepared as v1.2 was not released on its own; it is part of v2.0.
 
 | Part | What | Where |
 |---|---|---|
 | **Single whistle (v1.0)** | Demo program v3.4 and the B1–B4 comparison | this page, [docs/](docs/METHODS.md), [results/](results/reach.md), [Releases v1.0](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.0) |
 | **Composite whistle (v1.1, v1.1.1)** | Overlapped whistles for B1–B4; option in demo program v3.5 (v3.5.1: display fixes) | [composite/](composite/README.md), [Releases v1.1](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.1), [v1.1.1](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.1.1) |
+| **Random whistle gaps (in v2.0)** | B1 and B2 only: gaps between whistles drawn from a shared key and the packet number; option in the demo program, on by default | [results/random_gap/](results/random_gap/README.md) |
+| **v2.0 integrated design** | Integrated design by the developer: fewer fixed signal features per packet; default scheme of demo program v2.0; pre-registered confirmatory test | [v2/](v2/README.md), [Releases v2.0](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v2.0) |
 
-![Demo: B3 over a strong-multipath channel at 0 dB input SNR](media/demo_b3_multipath.gif)
+![Demo v2.0: the v2.0 scheme over the East Sea model channel (200 m) at −6 dB input SNR](media/demo_v20_eastsea200.gif)
 
-*Demo (Korean UI): B3 sends a Korean sentence over a strong-multipath channel at 0 dB input SNR. The status line reads "원문 일치" (sentence recovered) and "유효 44.8 bps" (goodput: recovered text bits ÷ total airtime for this sentence, including headers and padding). The 55.2 bps in the table below is the net rate of one 128-bit packet.*
+*Demo v2.0 (Korean UI): the v2.0 scheme sends a Korean sentence over the East Sea model channel (200 m, two paths) at −6 dB input SNR. Bands, lengths and contour shapes differ from whistle to whistle. The status line reads "원문 일치" (sentence recovered) and the goodput for this sentence. A single run, not a statistic. The random-gap demo for B1 is in [results/random_gap/](results/random_gap/README.md), the composite-whistle demo on the [composite/](composite/README.md) page.*
 
-![Demo v3.5: B3 with the composite-whistle option over a strong-multipath channel at 6 dB input SNR](media/demo_b3_composite.gif)
-
-*Demo v3.5 (Korean UI), composite-whistle option: B3 mixes lone whistles with crossing descending–ascending whistle pairs over the same strong-multipath channel at 6 dB input SNR. The status line reads "원문 일치 · 복합 · b3_dual" (sentence recovered, composite, dual-branch receiver) and "유효 49.4 bps" (goodput). See [composite/](composite/README.md).*
+## v2.0 in short
+- **What:** whistles in a packet now differ in modulation type, band, length and contour shape; some overlap; gaps vary. Both ends share a key. The contour shapes are synthetic.
+- **Confirmatory test** (pre-registered, second attempt; East Sea model 200 m and 100 m, static; −9 to 0 dB; 3 keys × 201 packets): for every condition and key the 95 % upper bound of PER was ≤ 5 %. Against the v1.1 B3 single whistle on the same packets, the PER difference stayed within a pre-set 3-point margin at the same input SNR.
+- **Cost:** about 0.79 × the goodput of v1.1 B3 (about 43 vs 55 bps); packets are about 27 % longer.
+- **Trace check:** on the transmitted waveform, three modulation-trace features stayed within a pre-set 5-point margin of always guessing the larger class (1.6–4.0 points above it). Other whistle-level design features still separate the two modulation types (83–89 %).
+- **Not covered:** time-varying and Doppler channels in the confirmatory test; whistle-similarity statistics. Details and limits: [v2/](v2/README.md).
 
 ## What it does
 - Type a sentence (Korean or English). Pick a channel, an input SNR, and a scheme. Press send.
 - You see the channel impulse response, the spectrograms of the transmitted and received signals, and whether the sentence was recovered.
 - Everything is an **offline simulation**. Nothing is transmitted into the sea.
 
-## Four schemes (implemented from published principles)
+## Four schemes of v1.0–v1.1 (implemented from published principles)
 | | Scheme | Where the bits go | Net rate |
 |---|---|---|---|
 | B1 | Contour-shape coding | which of 16 synthetic contours is sent (4 bits/whistle) | 11.2 bps |
@@ -54,6 +61,11 @@ All whistle contours in the public build are **synthetic** (parametric power-law
 - **B1** is slow (11.2 bps). Its robustness advantage holds on the input-SNR axis only.
 - **B4** is fast, but it hits an error floor on most multipath or Doppler channels.
 - Strong multipath combined with a time-varying channel: further development is in progress.
+
+**Random whistle gaps (B1 and B2 only; prepared as v1.2, released in v2.0).** Rerun of the same experiment with random gaps (same design mean gap, 50 ms). Kept = reach SNR within 3 dB (one grid step) of v1.0. Shift counts = number of reached channels whose reach SNR moved up / did not move / moved down.
+- B1: of 12 channels, kept 11, better 0, worse 0, neither reached 0, borderline 1 (listed separately); shift counts: up 0, unchanged 10, down 1 (C6 Doppler approach: 3 dB lower SNR needed).
+- B2: of 12 channels, kept 6, better 0, worse 0, neither reached 6; shift counts: up 0, unchanged 6, down 0.
+- Net rate: B1 11.20 bps, B2 6.33 bps. Not a paired comparison; details and limits: [results/random_gap/](results/random_gap/README.md).
 
 Full tables: [results/reach.md](results/reach.md) · all 816 conditions: [results/all_conditions.csv](results/all_conditions.csv) · report: [WhistleSimulator-Results.pdf](WhistleSimulator-Results.pdf) · methods: [docs/METHODS.md](docs/METHODS.md)
 
@@ -94,11 +106,16 @@ Mimicking several overlapping dolphin whistles is not new (Kim et al., *Electron
 ## Limits
 - This is a simulator, not sea-trial performance. It uses white noise and synthetic or precomputed (BELLHOP) channels.
 - The East Sea channels (C7) come from a modelled environment with assumed parameters, not measured data. Their BELLHOP arrivals are computed at one frequency and applied across 8–24 kHz. Frequency-dependent absorption (Thorp formula: about 0.8 dB/km at 8 kHz vs 5.7 dB/km at 24 kHz) and the frequency dependence of surface and bottom reflection are not modelled (bottom reflection loss enters only at the single computation frequency). A band-wise (frequency-dependent) BELLHOP channel is future work.
+- v2.0 was confirmed on two static channels only; see [v2/](v2/README.md#limits).
 - Each scheme runs with its own demo configuration (coding and receiver). This is a link-level comparison, not a pure modulation comparison.
 - Statistical similarity to whistles is an offline metric. It is **not** a claim of covertness.
 
 ## Run
-Download [`WhistleSimulator-v3.5.1.exe`](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/download/v1.1.1/WhistleSimulator-v3.5.1.exe) (Windows) from [Releases v1.1.1](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v1.1.1) → run → type a sentence → choose channel, SNR, scheme (optionally tick "composite whistle") → Send.
+Download [`WhistleSimulator-v2.0.exe`](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/download/v2.0/WhistleSimulator-v2.0.exe) (Windows) from [Releases v2.0](https://github.com/ishwang625/whistle-acoustic-messaging-sim/releases/tag/v2.0) → run → type a sentence → choose channel, SNR, scheme → Send.
+
+The default scheme is "v2.0 · 휘슬별 혼합" (v2.0 integrated design). It runs with its own settings, so the composite, clipping and receiver options are greyed out for it. B1–B4 remain selectable for comparison.
+
+"Random whistle gaps (B1·B2)" is ticked by default. It applies to B1 and B2 with the single whistle; with the composite option or for B3/B4 it is greyed out. Untick it to send with the fixed v1.0 gaps.
 
 The program takes the in-band input SNR. Since v3.5.1 it also shows the equivalent Eb/N0 for the chosen scheme (input SNR + 10·log10(16 kHz / bit rate); for B3, +24.6 dB), because the composite reach figures (on this page and in [composite/](composite/README.md)) are on the Eb/N0 axis. The single-whistle comparison table above uses input SNR, the same axis as the program. The shown Eb/N0 uses the scheme's bit rate (45.4 bps for the B3 receiver tr_mid). For the composite option it is approximate, within about ±0.7 dB, because layouts vary per packet. The B3 peak clipper and the adaptive mode are marked as not evaluated for the current design.
 
